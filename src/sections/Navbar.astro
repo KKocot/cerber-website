@@ -1,0 +1,63 @@
+---
+import MobileMenu from "../components/MobileMenu.tsx";
+---
+
+<header
+  class="navbar sticky top-0 z-50 bg-base-100/80 backdrop-blur-md border-b border-base-300/50"
+>
+  <div class="container-wide flex items-center justify-between">
+    <!-- Logo -->
+    <div class="navbar-start">
+      <a
+        href="/"
+        class="text-xl font-bold tracking-tight text-base-content transition-opacity hover:opacity-80"
+        aria-label="Cerber — home"
+      >
+        Cerber
+      </a>
+    </div>
+
+    <!-- Desktop navigation -->
+    <nav class="navbar-center hidden lg:flex" aria-label="Main navigation">
+      <ul class="flex items-center gap-1">
+        <li>
+          <a
+            href="#features"
+            class="rounded-lg px-3 py-2 text-sm font-medium text-base-content/70 transition-colors hover:text-base-content hover:bg-base-200/60"
+          >
+            Features
+          </a>
+        </li>
+        <li>
+          <a
+            href="#pricing"
+            class="rounded-lg px-3 py-2 text-sm font-medium text-base-content/70 transition-colors hover:text-base-content hover:bg-base-200/60"
+          >
+            Pricing
+          </a>
+        </li>
+        <li>
+          <a
+            href="#faq"
+            class="rounded-lg px-3 py-2 text-sm font-medium text-base-content/70 transition-colors hover:text-base-content hover:bg-base-200/60"
+          >
+            FAQ
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Desktop CTA + Mobile hamburger -->
+    <div class="navbar-end flex items-center gap-2">
+      <a
+        href="mailto:contact@blockchainwares.pl"
+        class="btn btn-primary btn-sm hidden lg:inline-flex"
+      >
+        Get Started
+      </a>
+
+      <!-- Mobile menu (React island) -->
+      <MobileMenu client:load />
+    </div>
+  </div>
+</header>

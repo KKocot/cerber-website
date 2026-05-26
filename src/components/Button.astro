@@ -1,0 +1,27 @@
+---
+// TODO: Button — reusable button component wrapping DaisyUI btn classes
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "accent" | "ghost" | "outline";
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { href, variant = "primary", size = "md", class: className = "" } = Astro.props;
+
+const variantClass = `btn-${variant}`;
+const sizeClass = size === "md" ? "" : `btn-${size}`;
+const classes = ["btn", variantClass, sizeClass, className].filter(Boolean).join(" ");
+---
+
+{
+  href ? (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button class={classes}>
+      <slot />
+    </button>
+  )
+}

@@ -1,0 +1,29 @@
+---
+// TODO: Import and compose all sections here
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../sections/Navbar.astro";
+import Hero from "../sections/Hero.astro";
+import Problem from "../sections/Problem.astro";
+import Features from "../sections/Features.astro";
+import Comparison from "../sections/Comparison.astro";
+import Integration from "../sections/Integration.astro";
+import Pricing from "../sections/Pricing.astro";
+import Faq from "../sections/Faq.astro";
+import Cta from "../sections/Cta.astro";
+import Footer from "../sections/Footer.astro";
+---
+
+<Layout title="Cerber — Decentralized License Management for ISVs" description="Ship a license system in an afternoon. Replace FlexLM with blockchain-backed licensing. Drop-in SDKs, 93% cost reduction, under 60 seconds from payment to working license.">
+  <Navbar />
+  <main id="main-content">
+    <Hero />
+    <Problem />
+    <Features />
+    <Comparison />
+    <Integration />
+    <Pricing />
+    <Faq />
+    <Cta />
+  </main>
+  <Footer />
+</Layout>

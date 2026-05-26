@@ -1,0 +1,18 @@
+---
+// TODO: Badge — reusable badge/tag component
+interface Props {
+  variant?: "primary" | "secondary" | "accent" | "ghost" | "outline" | "neutral";
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { variant = "neutral", size = "md", class: className = "" } = Astro.props;
+
+const variantClass = `badge-${variant}`;
+const sizeClass = size === "md" ? "" : `badge-${size}`;
+const classes = ["badge", variantClass, sizeClass, className].filter(Boolean).join(" ");
+---
+
+<span class={classes}>
+  <slot />
+</span>

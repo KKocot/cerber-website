@@ -1,0 +1,150 @@
+---
+// Features — Six Promises
+// Alternating full-width rows, each with a unique accent element on the right.
+// No icons, no DaisyUI cards, no uniform grid.
+
+const promises = [
+  {
+    num: "01",
+    title: "No infrastructure",
+    description:
+      'Your license "server" is the chain. It\'s already deployed. It\'s already replicated. It\'s already monitored by thousands of nodes. Your ops cost is zero.',
+    accent: { type: "text" as const, value: "Zero servers" },
+  },
+  {
+    num: "02",
+    title: "Cheap",
+    description:
+      "Per-license issuance cost is a fraction of a cent. No seat minimums, no annual server license, no HA surcharge. Pay only for what you mint.",
+    accent: { type: "number" as const, value: "$0.05", sub: "per license" },
+  },
+  {
+    num: "03",
+    title: "Cryptographically secure",
+    description:
+      "Every license is signed by the vendor's key and encrypted to the customer's key. Tamper-proof. Unforgeable. Privacy-preserving.",
+    accent: {
+      type: "badges" as const,
+      value: ["Ed25519", "ECDSA"],
+    },
+  },
+  {
+    num: "04",
+    title: "Drop-in integration",
+    description:
+      "One function call. Works offline with a configurable grace window. SDKs for C/C++, Rust, Go, Python, JS/TS, Java, .NET.",
+    accent: { type: "code" as const, value: 'cerber.isEntitled("pro")' },
+  },
+  {
+    num: "05",
+    title: "Live usage intelligence",
+    description:
+      "Signed, on-chain-verifiable usage receipts give the vendor real-time peak-concurrency, feature adoption, and renewal-risk dashboards.",
+    accent: {
+      type: "quote" as const,
+      value: "182/200 seats — renew at 190",
+    },
+  },
+  {
+    num: "06",
+    title: "Paid → licensed, atomically",
+    description:
+      'Card, ACH, wire, stablecoin, native crypto — every rail produces the same on-chain licence event. Under 60 seconds from "Buy" click to working licence.',
+    accent: { type: "number" as const, value: "< 60s", sub: "to working licence" },
+  },
+];
+---
+
+<section id="features" class="section-spacing bg-base-100">
+  <div class="container-wide">
+    <!-- Section header -->
+    <div class="mb-12 max-w-2xl fade-in-section md:mb-16">
+      <h2
+        class="text-3xl font-bold tracking-tight text-base-content md:text-4xl"
+      >
+        Six promises
+      </h2>
+      <p class="mt-3 text-base text-base-content/60">
+        What Cerber delivers — no fine print, no asterisks.
+      </p>
+    </div>
+
+    <!-- Promise list -->
+    <div class="fade-in-section">
+      {
+        promises.map((promise, i) => (
+          <div
+            class:list={[
+              "grid grid-cols-1 gap-6 py-8 md:grid-cols-5 md:gap-10 md:py-10",
+              i < promises.length - 1
+                ? "border-b border-base-300"
+                : "",
+            ]}
+          >
+            {/* Left column — text content */}
+            <div class="md:col-span-3">
+              <div class="mb-3 flex items-baseline gap-3">
+                <span class="font-mono text-sm text-base-content/30">
+                  {promise.num}
+                </span>
+                <span class="text-base-content/30" aria-hidden="true">
+                  —
+                </span>
+                <h3 class="text-xl font-semibold text-base-content">
+                  {promise.title}
+                </h3>
+              </div>
+              <p class="max-w-2xl text-base leading-relaxed text-base-content/70">
+                {promise.description}
+              </p>
+            </div>
+
+            {/* Right column — unique accent element per promise */}
+            <div class="flex items-center md:col-span-2 md:justify-end">
+              {promise.accent.type === "text" && (
+                <span class="text-3xl font-bold tracking-tight text-base-content/15 md:text-4xl">
+                  {promise.accent.value}
+                </span>
+              )}
+
+              {promise.accent.type === "number" && (
+                <div class="text-right">
+                  <span class="block font-mono text-4xl font-bold tracking-tight text-primary md:text-5xl">
+                    {promise.accent.value}
+                  </span>
+                  {"sub" in promise.accent && promise.accent.sub && (
+                    <span class="mt-1 block text-sm text-base-content/40">
+                      {promise.accent.sub}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {promise.accent.type === "badges" && (
+                <div class="flex gap-3">
+                  {(promise.accent.value as string[]).map((badge: string) => (
+                    <span class="rounded-md border border-base-300 bg-base-200 px-3 py-1.5 font-mono text-sm text-base-content/70">
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {promise.accent.type === "code" && (
+                <code class="rounded-md bg-neutral px-4 py-2 font-mono text-sm text-neutral-content">
+                  {promise.accent.value}
+                </code>
+              )}
+
+              {promise.accent.type === "quote" && (
+                <p class="border-l-2 border-primary/30 pl-4 font-mono text-sm leading-relaxed text-base-content/60">
+                  {promise.accent.value as string}
+                </p>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

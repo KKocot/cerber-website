@@ -1,0 +1,32 @@
+---
+// Footer — copyright + nav links
+const links = [
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "mailto:contact@blockchainwares.pl" },
+];
+---
+
+<footer class="border-t border-base-300 bg-base-200 py-8">
+  <div class="container-wide flex flex-col items-center justify-between gap-4 sm:flex-row">
+    <p class="text-sm text-base-content/50">
+      &copy; {new Date().getFullYear()} Cerber. All rights reserved.
+    </p>
+
+    <nav aria-label="Footer navigation">
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-sm text-base-content/50 transition-colors hover:text-base-content"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</footer>

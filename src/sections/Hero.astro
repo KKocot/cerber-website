@@ -1,0 +1,62 @@
+---
+const stats = [
+  { value: "< 1 day", desc: "to first license" },
+  { value: "2-6 hours", desc: "integration effort" },
+  { value: "~$6.5k/yr", desc: "vs $87k-$127k legacy" },
+  { value: "< 60s", desc: "from payment to license" },
+];
+---
+
+<section id="hero" class="bg-base-100 pt-28 pb-20 md:pt-32 md:pb-24 lg:pt-36 lg:pb-28">
+  <div class="container-wide">
+    <div class="grid gap-16 lg:grid-cols-5 lg:gap-12 lg:items-start">
+
+      <!-- Left: copy (3/5) -->
+      <div class="lg:col-span-3">
+        <div class="fade-in-section">
+          <h1 class="mt-5 text-4xl font-bold tracking-tight text-base-content text-center lg:text-left md:text-5xl">
+            Ship a license system<br class="hidden sm:inline" /> in an afternoon.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-lg text-base-content/60 text-center lg:text-left">
+            Replace FlexLM with blockchain-backed licensing. No servers. No&nbsp;VPN. No&nbsp;outages.
+          </p>
+
+          <div class="mt-10 flex items-center gap-6 justify-center lg:justify-start">
+            <a
+              href="mailto:contact@blockchainwares.pl"
+              class="btn btn-primary btn-lg"
+            >
+              Get Started
+            </a>
+            <a
+              href="#pricing"
+              class="text-primary underline underline-offset-4 font-medium"
+            >
+              See Pricing
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: stats block (2/5) -->
+      <div class="lg:col-span-2">
+        <div class="fade-in-section fade-delay-2 border-l-4 border-primary bg-base-200 py-8 px-6 lg:py-10 lg:px-8">
+          <dl class="space-y-6">
+            {stats.map((s) => (
+              <div>
+                <dt class="font-mono text-2xl font-bold text-primary md:text-3xl">
+                  {s.value}
+                </dt>
+                <dd class="mt-1 text-sm text-base-content/60">
+                  {s.desc}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

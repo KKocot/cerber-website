@@ -1,0 +1,14 @@
+---
+// TODO: Logo — Cerber brand logo (SVG or text lockup)
+interface Props {
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { size = "md", class: className = "" } = Astro.props;
+---
+
+<!-- TODO: Replace with actual Cerber logo SVG -->
+<span class:list={["font-bold tracking-tight", className]}>
+  Cerber
+</span>

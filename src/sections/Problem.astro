@@ -1,0 +1,70 @@
+---
+const painPoints = [
+  {
+    number: "01",
+    title: "Heavy infrastructure",
+    description:
+      "Dedicated license servers, HA pairs, VPNs, firewall exceptions, and a support contract for the license server itself.",
+  },
+  {
+    number: "02",
+    title: "Expensive",
+    description:
+      "Six-figure annual spend before the first seat is sold.",
+  },
+  {
+    number: "03",
+    title: "Fragile",
+    description:
+      "License server goes down — every customer's build pipeline, CAD seat, or render farm stops.",
+  },
+  {
+    number: "04",
+    title: "Painful to integrate",
+    description:
+      "Weeks of SDK work and a vendor daemon per platform.",
+  },
+  {
+    number: "05",
+    title: "Centralized",
+    description:
+      "Single point of failure and single point of trust for privacy-sensitive telemetry.",
+  },
+];
+---
+
+<section id="problem" class="section-spacing bg-base-200">
+  <div class="container-wide max-w-3xl">
+    <div class="fade-in-section">
+      <h2
+        class="text-3xl font-bold tracking-tight text-base-content text-left"
+      >
+        Legacy licensing is broken
+      </h2>
+      <p class="mt-4 text-lg text-base-content/70 text-left">
+        FlexLM, OpenLM, FlexNet — designed for the LAN era. Today they're a
+        tax on every ISV.
+      </p>
+
+      <hr class="border-base-300 my-8" />
+
+      <div class="space-y-10">
+        {
+          painPoints.map((point) => (
+            <div>
+              <span class="text-sm font-mono text-base-content/30">
+                {point.number}
+              </span>
+              <h3 class="mt-1 text-lg font-semibold text-base-content">
+                {point.title}
+              </h3>
+              <p class="mt-2 text-base leading-relaxed text-base-content/70 max-w-xl">
+                {point.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

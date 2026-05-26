@@ -1,0 +1,216 @@
+---
+const items = [
+  {
+    dimension: "Onboarding time",
+    legacy: "Weeks to months",
+    cerber: "< 1 day",
+    mono: true,
+  },
+  {
+    dimension: "Setup process",
+    legacy: "Complex integration",
+    cerber: "Automated wizard",
+    mono: false,
+  },
+  {
+    dimension: "Monitoring",
+    legacy: "Manual tools",
+    cerber: "Built-in dashboard",
+    mono: false,
+  },
+  {
+    dimension: "Incident response",
+    legacy: "2-6 hours",
+    cerber: "< 60 seconds",
+    mono: true,
+  },
+  {
+    dimension: "Monthly cost",
+    legacy: "$15-50k",
+    cerber: "$6k flat",
+    mono: true,
+  },
+  {
+    dimension: "Team required",
+    legacy: "3-5 people",
+    cerber: "Zero",
+    mono: true,
+  },
+  {
+    dimension: "Update process",
+    legacy: "Scheduled windows",
+    cerber: "Auto-deploy",
+    mono: false,
+  },
+  {
+    dimension: "Compliance",
+    legacy: "Manual audits",
+    cerber: "Continuous",
+    mono: false,
+  },
+];
+
+const lastIndex = items.length - 1;
+---
+
+<section id="comparison" class="section-spacing bg-base-200">
+  <div class="container-wide">
+    <!-- Section header -->
+    <div class="fade-in-section max-w-2xl">
+      <h2 class="text-3xl font-bold tracking-tight text-base-content md:text-4xl">
+        How Cerber compares
+      </h2>
+      <p class="mt-4 text-lg text-base-content/70">
+        A side-by-side look at legacy tooling versus Cerber.
+      </p>
+    </div>
+
+    <!-- Desktop table (md+) -->
+    <div class="fade-in-section mt-12 hidden md:block" role="table" aria-label="Cerber vs legacy comparison">
+      <!-- Table header -->
+      <div role="rowgroup">
+        <div class="grid grid-cols-12 gap-4" role="row">
+          <div class="col-span-3 py-3" role="columnheader">
+            <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+              Dimension
+            </span>
+          </div>
+          <div class="col-span-4 py-3" role="columnheader">
+            <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+              Legacy
+            </span>
+          </div>
+          <div class="col-span-5 rounded-t-box border-t-2 border-primary bg-primary/5 px-5 py-3" role="columnheader">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">
+              Cerber
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table rows -->
+      <div role="rowgroup">
+        {items.map((item, i) => (
+          <div
+            class:list={[
+              "fade-in-section grid grid-cols-12 gap-4 border-b border-base-300 transition-colors duration-150 hover:bg-base-300/30",
+              i < 8 ? `fade-delay-${i + 1}` : "",
+            ]}
+            role="row"
+          >
+            {/* Dimension */}
+            <div class="col-span-3 flex items-center py-4" role="rowheader">
+              <span class="text-sm font-medium text-base-content/60">
+                {item.dimension}
+              </span>
+            </div>
+
+            {/* Legacy */}
+            <div class="col-span-4 flex items-center gap-2.5 py-4" role="cell">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-error/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span class:list={["text-sm text-base-content/60", item.mono ? "font-mono" : ""]}>
+                {item.legacy}
+              </span>
+            </div>
+
+            {/* Cerber */}
+            <div
+              class:list={[
+                "col-span-5 flex items-center gap-2.5 bg-primary/5 px-5 py-4",
+                i === lastIndex ? "rounded-b-box" : "",
+              ]}
+              role="cell"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              {item.mono ? (
+                <span class="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-xs font-bold text-amber-800">
+                  {item.cerber}
+                </span>
+              ) : (
+                <span class="text-sm font-semibold text-base-content">
+                  {item.cerber}
+                </span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Mobile layout (<md) -->
+    <div class="fade-in-section mt-10 flex flex-col gap-4 md:hidden" role="list" aria-label="Cerber vs legacy comparison">
+      {items.map((item, i) => (
+        <div
+          class:list={[
+            "fade-in-section card card-border bg-base-100 shadow-sm",
+            i < 8 ? `fade-delay-${i + 1}` : "",
+          ]}
+          role="listitem"
+        >
+          <div class="card-body gap-3 p-4">
+            {/* Dimension header */}
+            <p class="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+              {item.dimension}
+            </p>
+
+            {/* Legacy row */}
+            <div class="flex items-center gap-2.5 py-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0 text-error/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+                Legacy
+              </span>
+              <span class:list={["ml-auto text-sm text-base-content/60", item.mono ? "font-mono" : ""]}>
+                {item.legacy}
+              </span>
+            </div>
+
+            {/* Cerber row */}
+            <div class="flex items-center gap-2.5 rounded-lg bg-primary/5 px-3 py-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">
+                Cerber
+              </span>
+              <span class="ml-auto">
+                {item.mono ? (
+                  <span class="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-xs font-bold text-amber-800">
+                    {item.cerber}
+                  </span>
+                ) : (
+                  <span class="text-sm font-semibold text-base-content">
+                    {item.cerber}
+                  </span>
+                )}
+              </span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom line callout -->
+    <div class="fade-in-section mt-10 rounded-box border-l-4 border-primary bg-base-100 px-6 py-5 shadow-sm">
+      <p class="text-base leading-relaxed text-base-content">
+        <strong>Bottom line:</strong> Cerber replaces weeks of setup, thousands in monthly costs,
+        and a dedicated ops team with a single afternoon of integration and
+        <strong class="text-primary">zero ongoing infrastructure</strong>.
+      </p>
+    </div>
+
+    <!-- Source note -->
+    <div class="fade-in-section mt-8">
+      <p class="text-sm text-base-content/50">
+        Data sourced from published FlexLM / FlexNet / OpenLM documentation and Cerber benchmarks.
+      </p>
+    </div>
+  </div>
+</section>

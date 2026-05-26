@@ -1,0 +1,23 @@
+---
+import FaqAccordion from "../components/FaqAccordion";
+---
+
+<section id="faq" class="section-spacing bg-base-200">
+  <div class="container-wide max-w-3xl">
+    <div class="fade-in-section">
+      <h2
+        class="text-3xl font-bold tracking-tight text-base-content text-left"
+      >
+        Frequently Asked Questions
+      </h2>
+      <p class="mt-4 text-lg text-base-content/70 text-left">
+        Straight answers to the questions engineering and procurement teams ask
+        most.
+      </p>
+    </div>
+
+    <div class="fade-in-section mt-12">
+      <FaqAccordion client:visible />
+    </div>
+  </div>
+</section>
